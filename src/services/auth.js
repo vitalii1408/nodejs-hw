@@ -15,13 +15,13 @@ export const createSession = async (userId) => {
   });
 };
 
-export const setSessionCookies = (res, session) => {
-  const cookieOptions = {
-    httpOnly: true,
-    secure: true,
-    sameSite: 'none',
-  };
+export const cookieOptions = {
+  httpOnly: true,
+  secure: true,
+  sameSite: 'none',
+};
 
+export const setSessionCookies = (res, session) => {
   res.cookie('accessToken', session.accessToken, {
     ...cookieOptions,
     maxAge: FIFTEEN_MINUTES,
