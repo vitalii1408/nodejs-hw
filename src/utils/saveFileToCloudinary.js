@@ -15,6 +15,7 @@ export const saveFileToCloudinary = (buffer, userId) => {
         resource_type: 'image',
         public_id: `avatar_${userId}`,
         overwrite: true,
+        unique_filename: false,
       },
       (error, result) => {
         if (error) {
